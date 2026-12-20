@@ -31,6 +31,7 @@ I came to software from computational ecology at ETH Zürich, where I modelled h
 </picture>
 
 <!-- ACTIVITY:START -->
+<sub>Last 52 weeks: 2,743 commits and private contributions · 46 pull requests · 0 reviews · longest streak 13 days · updated 20 Dec 2026</sub>
 <!-- ACTIVITY:END -->
 
 ---
@@ -95,6 +96,10 @@ The insect–plant layer of the Swiss national trophic metaweb (about 24,000 spe
 ## Latest writing
 
 <!-- WRITING:START -->
+- [Memory is the budget; time is the price you pay to stay inside it](https://agarwal.systems/writing/field-notes/memory-is-the-budget-time-is-the-price) · Dec 2026
+- [Months where nothing happens, days where months happen](https://agarwal.systems/writing/field-notes/months-where-nothing-happens) · Dec 2026
+- [The Day WSL Lost My Ubuntu (And Why It Didn't Actually Lose Anything)](https://agarwal.systems/writing/field-notes/the-day-wsl-lost-my-ubuntu) · Aug 2026
+- [Trust Boundaries Nobody Owns](https://agarwal.systems/works/publications/trust-boundaries-no-one-owns) · Aug 2026
 <!-- WRITING:END -->
 
 More at [agarwal.systems](https://agarwal.systems), including the series *Architecture of Information Systems* and *Trust Boundaries Nobody Owns*.
