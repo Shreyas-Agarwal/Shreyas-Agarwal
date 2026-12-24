@@ -62,13 +62,15 @@ I was credited on the core implementation team for DLF's move to Autodesk Constr
 
 All 34,735 stations in Switzerland and every scheduled trip, modelled as a time-dependent graph. A Rust routing engine works out how many places each station reaches within 30, 60 and 90 minutes, at 18 times of day and week, and maps the result onto H3 hexagons across the country.
 
-<!-- Screenshot: national R(60) on resolution 7 hexagons, weekday 12:00. Save as assets/transit-hex-national.png -->
-<!--
 <p align="center">
   <img src="assets/transit-hex-national.png" width="800" alt="Switzerland on H3 hexagons, coloured by the number of places reachable within 60 minutes by public transport" /><br>
   <sub>Places reachable within 60 minutes, weekday noon, on 5 km² hexagons.</sub>
 </p>
--->
+
+<p align="center">
+  <img src="assets/transit-hex-change.png" width="800" alt="Switzerland on H3 hexagons, coloured by the places lost between weekday 06:00 and 23:00" /><br>
+  <sub>The same map for 23:00 against 06:00: orange is reach lost overnight.</sub>
+</p>
 
 - **At 23:00 the network shrinks to a fraction of itself.** 40% of the stations that have service at noon can reach fewer than 10 places within an hour.
 - **Reach is very unequal.** The median station in canton Zürich reaches 678 places within an hour; in Obwalden it reaches 17.
