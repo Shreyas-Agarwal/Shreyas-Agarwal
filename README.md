@@ -95,6 +95,14 @@ The insect–plant layer of the Swiss national trophic metaweb (about 24,000 spe
 
 ---
 
+## Open source
+
+### [react-native-duckdb](https://github.com/Shreyas-Agarwal/react-native-duckdb) (in progress)
+
+Analytical SQL inside a mobile app: DuckDB running on the phone, without a server. This is my fork of [Pranshu Chittora's library](https://github.com/pranshuchittora/react-native-duckdb), which I'm moving to DuckDB's stable C API and then to DuckDB 2.0. The test suite already runs on an Android emulator in CI. There is no release yet.
+
+---
+
 ## Latest writing
 
 <!-- WRITING:START -->
