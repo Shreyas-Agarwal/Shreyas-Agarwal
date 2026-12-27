@@ -20,10 +20,7 @@ I came to software from computational ecology at ETH Zürich, where I modelled h
 | **30 s → 3–5 s** | Dashboard load, after moving the analytics engine into the browser tab |
 | **3 GB → 60 MB** | Data behind a developer's BI, on-prem, after the pipeline rebuild: hours to seconds |
 | **0 dependencies** | in the Go gateway that routes every etiS request to the right enterprise's servers |
-| **5 products, 1 version list** | One shared dependency catalog for the whole suite, bumped in one place |
 | **208,410 queries in 28 s** | Every Swiss station, six departures each, through my Rust routing engine |
-| **34,735 stations** | and 23,490 places, mapped onto H3 hexagons for every hour of the week |
-| **24 ADRs** | in Transit Intelligence, one for every decision that would be expensive to undo |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
@@ -42,13 +39,13 @@ At 5D VDC I lead engineering for **etiS**, a product suite for construction and 
 
 | Problem on site | What I led |
 | --- | --- |
-| **How much material is in this design?** | **Quant**, BIM quantity takeoff. Bill-of-quantities lines map to model properties, and quantities are computed in the browser against model data synced from Autodesk Construction Cloud. Published takeoffs become immutable versions, with role-based access down to each BOQ. |
-| **Is the work on site keeping to plan?** | **Track**, progress against the model and the schedule: plan-vs-actual on multiple models side by side, 4D playback, and running-account bills with an allocation engine that ties progress to billing. |
-| **Large models are slow to open.** | **etis-viewer**: IFC models are baked once on the server into geometry the browser streams, so the browser never parses raw IFC in production. Plan-vs-actual is built into the viewer. |
-| **Analytics on site data are slow, and dashboards take minutes.** | **Edge Engine**, a client-side query layer over DuckDB-WASM and OPFS. Filtering and aggregation run in the tab: load times fell from about 30 s to 3–5 s. |
-| **A developer's BI has to run on its own Windows machines.** | An on-prem ETL engine (Python, SQLMesh, DuckDB) with a .NET supervisor that keeps it running, a WPF desktop app and an installer. It pulls Autodesk Data Connector jobs once and survives crashes without re-downloading. Dashboards that took hours load in seconds, on 98% less data. |
-| **Enterprise clients each run their own servers, and their networks keep changing.** | **edge-ec2**, the gateway for every product: a Go reverse proxy with no dependencies, written in place of a managed API gateway. It routes each request by product and tenant to that enterprise's own server, so a new client or a changed VPC is a config reload, not another Lambda and gateway stage. It handles CORS, client IPs and turning cookies into tokens, answers Autodesk and WhatsApp webhooks at once and fans them out to the backends, and ships with Prometheus metrics, Grafana alerts and deploys on merge. |
-| **Five products drifting apart.** | Shared foundations: one backend platform library (config, Postgres, Redis, queues, circuit breakers), one UI library on Tailwind 4, one dependency catalog for the whole suite, and the AWS accounts defined in OpenTofu. |
+| **How much material is in this design?** | **Quant**, BIM quantity takeoff computed in the browser against model data synced from Autodesk Construction Cloud. Published takeoffs become immutable versions. |
+| **Is the work on site keeping to plan?** | **Track**, plan-vs-actual across several models, with 4D playback and running-account bills tied to measured progress. |
+| **Large models are slow to open.** | **etis-viewer**: IFC models are baked once on the server into geometry the browser streams, so it never parses raw IFC in production. |
+| **Analytics on site data are slow, and dashboards take minutes.** | **Edge Engine**, a client-side query layer over DuckDB-WASM and OPFS. Filtering and aggregation run in the browser tab. |
+| **A developer's BI has to run on its own Windows machines.** | An on-prem ETL engine (Python, SQLMesh, DuckDB) with a .NET supervisor, a WPF desktop app and an installer. It survives crashes without re-downloading. |
+| **Enterprise clients each run their own servers, and their networks keep changing.** | **edge-ec2**, a Go reverse proxy in front of every product. It routes each request to the right enterprise's own server, so a new client or a changed VPC is a config reload. |
+| **Five products drifting apart.** | Shared foundations: one backend platform library, one UI library, one dependency catalog for the whole suite, and the AWS accounts defined in OpenTofu. |
 
 <!-- Optional image: plan-vs-actual viewer or a Quant takeoff screen, with client data removed. Save as assets/etis-plan-vs-actual.png -->
 
@@ -63,13 +60,9 @@ I was credited on the core implementation team for DLF's move to Autodesk Constr
 All 34,735 stations in Switzerland and every scheduled trip, modelled as a time-dependent graph. A Rust routing engine works out how many places each station reaches within 30, 60 and 90 minutes, at 18 times of day and week, and maps the result onto H3 hexagons across the country.
 
 <p align="center">
-  <img src="assets/transit-hex-national.png" width="800" alt="Switzerland on H3 hexagons, coloured by the number of places reachable within 60 minutes by public transport" /><br>
-  <sub>Places reachable within 60 minutes, weekday noon, on 5 km² hexagons.</sub>
-</p>
-
-<p align="center">
-  <img src="assets/transit-hex-change.png" width="800" alt="Switzerland on H3 hexagons, coloured by the places lost between weekday 06:00 and 23:00" /><br>
-  <sub>The same map for 23:00 against 06:00: orange is reach lost overnight.</sub>
+  <img src="assets/transit-hex-national.png" width="49%" alt="Switzerland on H3 hexagons, coloured by the number of places reachable within 60 minutes by public transport at weekday noon" />
+  <img src="assets/transit-hex-change.png" width="49%" alt="Switzerland on H3 hexagons, coloured by the change in places reachable within 60 minutes between weekday 06:00 and 23:00" /><br>
+  <sub><b>Left:</b> places reachable within 60 minutes at weekday noon; darker blue is more. <b>Right:</b> 23:00 against 06:00; darker orange is more reach lost, blue is reach gained. Hexagons are 5 km².</sub>
 </p>
 
 - **At 23:00 the network shrinks to a fraction of itself.** 40% of the stations that have service at noon can reach fewer than 10 places within an hour.
@@ -77,11 +70,11 @@ All 34,735 stations in Switzerland and every scheduled trip, modelled as a time-
 - **Delays grow faster than they start.** In Zürich, a tram held ten times longer passes on more than 300 times the lateness.
 
 <p align="center">
-  <a href="https://transit.agarwal.systems/delays"><img src="assets/delay-cascade.gif" width="800" alt="Animated map of Zurich: one tram held for 8 minutes at Paradeplatz, and the delay spreading to 17 other trips" /></a><br>
+  <a href="https://transit.agarwal.systems/delays"><img src="assets/delay-cascade.gif" width="480" alt="Animated map of Zurich: one tram held for 8 minutes at Paradeplatz, and the delay spreading to 17 other trips" /></a><br>
   <sub>Hold one tram at Paradeplatz for 8 minutes, and 17 other trips run late. <a href="https://transit.agarwal.systems/delays">Try your own</a></sub>
 </p>
 
-The engine answers 208,410 reachability queries in 28 seconds, and every earliest arrival matches an independent search. Built with Rust, Python, Polars, FastAPI, SvelteKit, MapLibre and DuckDB-WASM, with an ADR for every decision.
+Every earliest arrival the engine finds matches an independent search. Built with Rust, Python, Polars, FastAPI, SvelteKit, MapLibre and DuckDB-WASM, with 24 ADRs, one for every decision that would be expensive to undo.
 
 ### trophiCH (in progress)
 
@@ -123,7 +116,8 @@ More at [agarwal.systems](https://agarwal.systems), including the series *Archit
 
 ---
 
-## Stack
+<details>
+<summary><b>Stack</b></summary>
 
 | | |
 | --- | --- |
@@ -133,5 +127,7 @@ More at [agarwal.systems](https://agarwal.systems), including the series *Archit
 | **Frontend** | React, SvelteKit, Tailwind, three.js, Web Workers, OPFS |
 | **Platform** | AWS, OpenTofu, GitHub Actions, Turborepo, pnpm workspaces, Changesets, Grafana |
 | **Specified and reviewed, not hand-written** | Rust, C# (.NET and WPF) |
+
+</details>
 
 <sub>Writing: <a href="https://agarwal.systems">Architecture of Information Systems</a> · shreyas@agarwal.systems</sub>
