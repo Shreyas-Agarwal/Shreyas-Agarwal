@@ -116,8 +116,10 @@ More at [agarwal.systems](https://agarwal.systems), including the series *Archit
 
 ---
 
+**Mostly:** Python · TypeScript · Go · DuckDB · Polars · SQLMesh · PostgreSQL · React · H3 · AWS
+
 <details>
-<summary><b>Stack</b></summary>
+<summary><b>Full stack list</b></summary>
 
 | | |
 | --- | --- |
