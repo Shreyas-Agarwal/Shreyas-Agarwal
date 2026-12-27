@@ -124,11 +124,11 @@ More at [agarwal.systems](https://agarwal.systems), including the series *Archit
 | | |
 | --- | --- |
 | **Data** | DuckDB and DuckDB-WASM, Polars, SQLMesh, Parquet and Arrow, PostgreSQL, Flyway, medallion layering |
-| **Geospatial and graphs** | H3, MapLibre GL, GTFS, IFC, NetworkX, GBIF |
+| **Geospatial and graphs** | H3, GTFS, IFC, NetworkX, GBIF |
 | **Backend** | TypeScript, Node, Express, Python, FastAPI, Go, BullMQ and Redis |
-| **Frontend** | React, SvelteKit, Tailwind, three.js, Web Workers, OPFS |
+| **Frontend** | React, Tailwind, three.js, Web Workers, OPFS |
 | **Platform** | AWS, OpenTofu, GitHub Actions, Turborepo, pnpm workspaces, Changesets, Grafana |
-| **Specified and reviewed, not hand-written** | Rust, C# (.NET and WPF) |
+| **Specified and reviewed, not hand-written** | Rust, C# (.NET and WPF), SvelteKit, MapLibre GL |
 
 </details>
 
