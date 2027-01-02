@@ -28,7 +28,7 @@ I came to software from computational ecology at ETH Zürich, where I modelled h
 </picture>
 
 <!-- ACTIVITY:START -->
-<sub>Last 52 weeks: 2,893 commits and private contributions · 119 pull requests · 0 reviews · longest streak 13 days · updated 01 Jan 2027</sub>
+<sub>Last 52 weeks: 2,893 commits and private contributions · 119 pull requests · 0 reviews · longest streak 13 days · updated 02 Jan 2027</sub>
 <!-- ACTIVITY:END -->
 
 ---
